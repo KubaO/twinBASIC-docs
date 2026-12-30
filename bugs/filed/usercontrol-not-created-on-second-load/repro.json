@@ -6,5 +6,6 @@
       "^load 1: Value 7$",
       "^load 2: error -2147467262 No such interface supported$"
     ]
-  }
+  },
+  "issue": 2655
 }
