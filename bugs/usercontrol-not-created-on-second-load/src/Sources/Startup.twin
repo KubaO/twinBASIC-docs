@@ -1,0 +1,34 @@
+' A form's UserControl should be created each time the form is loaded. On BETA 1067 it is
+' created the first time only: after Unload, the next Load of the form does not create it.
+'
+' Form1 holds one control, the user control UC1, whose Initialize event prints a line. The
+' probe loads Form1, reads the control's property Value and unloads the form, twice.
+' BETA 1067 prints
+'     UC1 Initialize
+'     load 1: Value 7
+'     load 2: error -2147467262 No such interface supported
+' BETA 1064 prints "UC1 Initialize" and "Value 7" for both loads.
+' Run it with: node scripts/bug_repro.mjs run usercontrol-not-created-on-second-load
+Module Startup
+
+    Private Sub UseForm(ByVal Which As String)
+        Dim control As UC1
+        Load Form1
+        On Error Resume Next
+        Set control = Form1.UC1_1
+        If Err.Number <> 0 Then
+            Debug.Print Which & ": error " & Err.Number & " " & Err.Description
+        Else
+            Debug.Print Which & ": Value " & control.Value
+        End If
+        On Error GoTo 0
+        Set control = Nothing
+        Unload Form1
+    End Sub
+
+    Public Sub Main()
+        UseForm "load 1"
+        UseForm "load 2"
+    End Sub
+
+End Module

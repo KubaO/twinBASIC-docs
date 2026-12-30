@@ -42,6 +42,9 @@ under `bugs/<slug>/`; its commands, modes and `repro.json` keys are in its heade
 - **`verify` is run by a person only**, never by a gate or CI: it needs a twinBASIC install,
   like `examples.bat`. It has no wrapper.
 - **VB6 is started only by `scripts/lib/vb6.mjs`**, never from a shell.
+- **A VB6 UserControl's Initialize runs while VB6 builds the project**, since VB6 creates the
+  control to load its form. An error in it opens a box on the user's desktop and fails the build,
+  so it writes to `out.txt` only while a flag that `Sub Main` sets is True.
 - Each `tbbuild` and `tbrun` it starts takes a slot of its own from `tbbroker`; `--jobs N` runs
   N at once. Its command-line cases (`scripts/lib/site-cli-cases.mjs`) need no IDE.
 

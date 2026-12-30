@@ -1,0 +1,18 @@
+' A user control that prints a line when it is created, and has one property.
+
+[FormDesignerId("EAEAEAEA-EAEA-EAEA-EAEA-EAEAEAEAEA11")]
+[ClassId("EAEAEAEA-EAEA-EAEA-EAEA-EAEAEAEAEA10")]
+[InterfaceId("EAEAEAEA-EAEA-EAEA-EAEA-EAEAEAEAEA12")]
+[EventInterfaceId("EAEAEAEA-EAEA-EAEA-EAEA-EAEAEAEAEA13")]
+[COMControl]
+Public Class UC1
+
+    Private Sub UserControl_Initialize()
+        Debug.Print "UC1 Initialize"
+    End Sub
+
+    Public Property Get Value() As Long
+        Value = 7
+    End Property
+
+End Class

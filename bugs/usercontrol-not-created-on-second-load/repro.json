@@ -1,0 +1,10 @@
+{
+  "mode": "run",
+  "expect": {
+    "exit": 0,
+    "output": [
+      "^load 1: Value 7$",
+      "^load 2: error -2147467262 No such interface supported$"
+    ]
+  }
+}
